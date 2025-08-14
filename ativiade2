@@ -1,0 +1,258 @@
+# Online Python compiler (interpreter) to run Python online.
+# Write Python 3 code in this online editor and run it.
+import random
+
+nao_tem_essa_opcao = True
+
+class Pokemon:
+    def __init__(self, Nome, PontosVida, Especial):
+        self.Nome = Nome
+        self.PontosVida = PontosVida
+        self.quantidade_de_curas = 3
+        self.defesa_ativa = 0
+        self.Especial = 0
+
+    def mostrar_status(self):
+        print(f'Pokemon {self.Nome} HP: {self.PontosVida} | Curas restantes: {self.quantidade_de_curas} | Especial: {self.Especial}%')
+
+    def atacar(self, inimigo):
+        verificar_acerto = random.randint(1, 20)
+        dano = 5
+
+        if verificar_acerto == 1:
+            print("Errooouuu! Falha crítica")
+            dano = random.randint(10, 20)
+            self.PontosVida -= dano
+            print(f"{self.Nome} recebeu {dano} de dano! HP: {self.PontosVida}")
+
+        elif 2 <= verificar_acerto <= 8:
+            print(f"{self.Nome} atacou, mas o {inimigo.Nome} desviou! Nenhum dano causado.\n")
+
+        elif verificar_acerto == 20:
+            dano = random.randint(20, 40)
+            print(f"Ataque crítico de {self.Nome}!")
+            inimigo.receber_dano(dano)
+            print(f"{inimigo.Nome} sofreu {dano} de dano! HP: {inimigo.PontosVida}\n")
+
+        else:
+            dano = random.randint(10, 20)
+            dano -= inimigo.defesa_ativa
+            dano = max(0, dano)
+            inimigo.receber_dano(dano)
+            print(f"{self.Nome} causou {dano} de dano em {inimigo.Nome}! HP: {inimigo.PontosVida}\n")
+        
+        if inimigo.defesa_ativa > 0:
+            inimigo.Especial = inimigo.Especial + dano * 2
+        else:
+            inimigo.Especial = inimigo.Especial + dano
+        if inimigo.Especial > 100:
+            inimigo.Especial = 100
+
+        inimigo.defesa_ativa = 0
+
+
+    def receber_dano(self, dano):
+        self.PontosVida -= dano
+
+
+
+    def defender(self):
+        self.defesa_ativa = random.randint(5, 15)
+        print(f'{self.Nome} está se defendendo! Defesa ativa: {self.defesa_ativa}')
+        
+
+    def curar(self):
+        if self.quantidade_de_curas > 0:
+            valor_cura = random.randint(10, 30)
+            self.PontosVida += valor_cura
+            self.quantidade_de_curas -= 1
+            print(f"{self.Nome} se curou em {valor_cura} pontos! HP: {self.PontosVida}\n")
+        else:
+            print(f"{self.Nome} não tem mais curas disponiveis!")
+
+class Fogo(Pokemon):
+    def __init__(self, nome, PontosVida, Especial):
+        super().__init__(nome, PontosVida, Especial)
+        self.tipo = "Fogo"
+        self.Especial = 0
+        self.EmojiCaracteristico = "🔥"
+
+    def ataqueEspecial(self, inimigo):
+        print("🔥💥🐉 ATAQUE ESPECIAL DE FOGO 🔥💥🐉")
+        verificar_acerto = random.randint(1, 40)
+    
+        if verificar_acerto >= 1 and verificar_acerto <= 20:
+            dano = 30
+            print(f"\n🔥 {self.Nome} usou LANÇA-CHAMAS!")
+            inimigo.receber_dano(dano)
+            print(f"{self.Nome} lançou chamas quentes em {inimigo.Nome}, causando {dano} de dano!\n")
+    
+        elif verificar_acerto >= 21 and verificar_acerto <= 35:
+            dano = 40
+            print(f"\n🔥🌪️ {self.Nome} usou COLERA DO DRAGÃO DE FOGO!")
+            inimigo.receber_dano(dano)
+            print(f"{self.Nome} invocou uma rajada infernal em {inimigo.Nome}, causando {dano} de dano!\n")
+    
+        else: 
+            dano = 50
+            print(f"\n🔥🔥🔥 {self.Nome} usou INFERNO FINAL!")
+            inimigo.receber_dano(dano)
+            print(f"{self.Nome} liberou uma explosão de fogo devastadora em {inimigo.Nome}, causando {dano} de dano!\n")
+    
+        self.Especial -= 100
+        inimigo.defesa_ativa = 0
+
+
+
+
+class Agua(Pokemon):
+    def __init__(self, nome, PontosVida, Especial):
+        super().__init__(nome, PontosVida, Especial)
+        self.EmojiCaracteristico = "💧"
+        
+    def ataqueEspecial(self, inimigo):
+        print("🌊💧🌀 ATAQUE ESPECIAL DE ÁGUA 🌊💧🌀")
+        verificar_acerto = random.randint(1, 40)
+
+        if verificar_acerto >= 1 and verificar_acerto <= 20:
+            dano = 30
+            print(f"\n🌊 {self.Nome} usou JATO D'ÁGUA!")
+            inimigo.receber_dano(dano)
+            print(f"{self.Nome} lançou um jato poderoso em {inimigo.Nome}, causando {dano} de dano!\n")
+
+        elif verificar_acerto >= 21 and verificar_acerto <= 35:
+            dano = 40
+            print(f"\n🌀 {self.Nome} usou TSUNAMI!")
+            inimigo.receber_dano(dano)
+            print(f"{self.Nome} criou uma onda gigante em {inimigo.Nome}, causando {dano} de dano!\n")
+
+        else: 
+            dano = 50
+            print(f"\n⚡🌊 {self.Nome} usou HIDRO CANHÃO!")
+            inimigo.receber_dano(dano)
+            print(f"{self.Nome} disparou uma explosão de água extremamente forte em {inimigo.Nome}, causando {dano} de dano!\n")
+    
+        self.Especial -= 100
+        inimigo.defesa_ativa = 0
+            
+
+
+class Planta(Pokemon):
+    def __init__(self, nome, PontosVida, Especial):
+        super().__init__(nome, PontosVida, Especial)
+        self.EmojiCaracteristico = "🌱"
+        
+        
+    def ataqueEspecial(self, inimigo):
+        print("🌿🌱🌳 ATAQUE ESPECIAL DE PLANTA 🌱🌳🌿")
+        verificar_acerto = random.randint(1, 40)
+    
+        if verificar_acerto >= 1 and verificar_acerto <= 20:
+            dano = 30
+            print(f"\n🍃 {self.Nome} usou FOLHA NAVAL!")
+            inimigo.receber_dano(dano)
+            print(f"{self.Nome} lançou lâminas de folhas cortantes em {inimigo.Nome}, causando {dano} de dano!\n")
+    
+        elif verificar_acerto >= 21 and verificar_acerto <= 35:
+            dano = 40
+            print(f"\n🌳💪 {self.Nome} usou RAIZ MACHADO!")
+            inimigo.receber_dano(dano)
+            print(f"{self.Nome} golpeou com raízes grossas e fortes em {inimigo.Nome}, causando {dano} de dano!\n")
+    
+        else:
+            dano = 50
+            print(f"\n🌿⚡🌪️ {self.Nome} usou FURACÃO FOLIAR!")
+            inimigo.receber_dano(dano)
+            print(f"{self.Nome} invocou um redemoinho de folhas afiadas em {inimigo.Nome}, causando {dano} de dano!\n")
+    
+        self.Especial -= 100
+        inimigo.defesa_ativa = 0
+
+#NOTA
+#------transformar a batalha em uma funcao---------
+
+def batalha(p1, p2):
+    while p1.PontosVida > 0 and p2.PontosVida > 0:
+        print("======================== Status Atual =======================")
+        p1.mostrar_status()
+        p2.mostrar_status()
+        print("==============================================================")
+        acao_pc = random.choice(['atacar', 'curar', 'defender','especial'])
+
+
+        while True:
+            if p1.Especial >= 100:
+                print("1-Atacar 2-Defender 3-Curar 4-Especial")
+            else:
+                print("1-Atacar 2-Defender 3-Curar")
+
+            try:
+                escolha_do_jogador = int(input())
+                print("")
+            except ValueError:
+                print("Opção inválida! Digite um número.")
+                continue
+            #try tentaa o coidgo e se der erro de valor o except ativa "alguma coisa assim"
+            
+            
+            #print("\033[1A\033[K")
+            # esse codigo serve pra apaga a linha passada, /033: diz que é um manipulador e nao algo escrito so
+            # 1A: "A" diz que vai procurar entre as linhas de cima e o "1" quantas linhas acima
+            # /033[K] faz apagar a linha inteira
+            
+            
+            if acao_pc == 'defender':
+                p2.defender()
+            if escolha_do_jogador == 1:
+                p1.atacar(p2)
+                break
+
+            elif escolha_do_jogador == 2:
+                p1.defender()
+                break
+
+            elif escolha_do_jogador == 3:
+                p1.curar()
+                break
+
+            elif escolha_do_jogador == 4:
+                if p1.Especial < 100:
+                    print("Você não tem pontos de especial suficientes!")
+                else:
+                    p1.ataqueEspecial(p2)
+                    break
+            else:
+                print("Opção inválida!")
+
+
+
+        if p2.PontosVida > 0:
+            if p2.quantidade_de_curas == 0 and acao_pc == 'curar':
+                acao_pc = 'atacar'
+            if p2.Especial < 100 and acao_pc == 'especial':
+                acao_pc = 'atacar'
+            if acao_pc == 'atacar':
+                p2.atacar(p1)
+            elif acao_pc == 'especial':
+                p2.ataqueEspecial(p1)
+            elif acao_pc == 'curar':
+                p2.curar()
+        else:
+            break
+            
+
+    print("\n Fim da Batalha")
+    if p1.PontosVida > p2.PontosVida:
+        print(f'{p1.Nome} venceu!')
+    else:
+        print(f"{p2.Nome} venceu!")
+
+jogador = Fogo("Charmander", 120, 0)
+computador = Agua("Blastoise", 120, 0)
+
+batalha(jogador, computador)
+
+
+
+
+#WILLIAN CARLOS LICH, LUIS HENRIQUE KAMINOSKI DE SOUZA
